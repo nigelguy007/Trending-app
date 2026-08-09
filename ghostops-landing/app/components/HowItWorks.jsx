@@ -24,6 +24,8 @@ const STEPS = [
   },
 ];
 
+const LINE_DURATION = 1.1;
+
 export default function HowItWorks() {
   const reduce = useReducedMotion();
   return (
@@ -36,27 +38,42 @@ export default function HowItWorks() {
 
         <div className="relative mt-16 grid gap-6 md:grid-cols-4">
           <motion.div
-            className="pointer-events-none absolute left-0 right-0 top-[26px] hidden h-px origin-left bg-line md:block"
+            className="pointer-events-none absolute left-0 right-0 top-[26px] hidden h-px origin-left bg-carbon/40 md:block"
             initial={reduce ? undefined : { scaleX: 0 }}
             whileInView={reduce ? undefined : { scaleX: 1 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: LINE_DURATION, ease: "linear" }}
           />
           {STEPS.map((s, i) => (
-            <motion.div
-              key={s.n}
-              initial={reduce ? undefined : { opacity: 0, y: 24 }}
-              whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.55, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="relative"
-            >
-              <span className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-line bg-porcelain font-mono text-sm text-carbon">
+            <div key={s.n} className="relative">
+              <motion.span
+                initial={reduce ? undefined : { scale: 0.4, opacity: 0 }}
+                whileInView={reduce ? undefined : { scale: 1, opacity: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{
+                  type: "spring",
+                  stiffness: 420,
+                  damping: 14,
+                  delay: reduce ? 0 : (i / (STEPS.length - 1)) * LINE_DURATION,
+                }}
+                className="relative z-10 flex h-[52px] w-[52px] items-center justify-center rounded-full border border-carbon/50 bg-porcelain font-mono text-sm text-carbon shadow-[0_0_0_4px_#F5F6F4]"
+              >
                 {s.n}
-              </span>
-              <h3 className="mt-5 text-[15px] font-semibold text-ink">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-inkSoft">{s.body}</p>
-            </motion.div>
+              </motion.span>
+              <motion.div
+                initial={reduce ? undefined : { opacity: 0, y: 10 }}
+                whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{
+                  duration: 0.45,
+                  delay: reduce ? 0 : (i / (STEPS.length - 1)) * LINE_DURATION + 0.15,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
+                <h3 className="mt-5 text-[15px] font-semibold text-ink">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-inkSoft">{s.body}</p>
+              </motion.div>
+            </div>
           ))}
         </div>
       </div>

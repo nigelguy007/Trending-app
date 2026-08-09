@@ -1,14 +1,12 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
 
-const ROWS = [
-  {
-    them: "Taplio, AuthoredUp",
-    them2: "Serve the creator posting as themselves — one voice, one calendar, one account.",
-    us: "GhostOps",
-    us2: "Serves the operator managing 3–10 client voices at once, each with its own approval trail.",
-  },
-];
+const ROW = {
+  them: "Taplio, AuthoredUp",
+  them2: "Serve the creator posting as themselves — one voice, one calendar, one account.",
+  us: "GhostOps",
+  us2: "Serves the operator managing 3–10 client voices at once, each with its own approval trail.",
+};
 
 export default function WhyOperator() {
   const reduce = useReducedMotion();
@@ -32,26 +30,30 @@ export default function WhyOperator() {
           </p>
         </motion.div>
 
-        <motion.div
-          initial={reduce ? undefined : { opacity: 0, y: 20 }}
-          whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-12 grid overflow-hidden rounded-lg border border-line sm:grid-cols-2"
-        >
-          <div className="border-b border-line bg-white p-7 sm:border-b-0 sm:border-r">
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-inkSoft">
-              {ROWS[0].them}
-            </span>
-            <p className="mt-3 text-[15px] leading-relaxed text-inkSoft">{ROWS[0].them2}</p>
-          </div>
-          <div className="bg-carbonSoft p-7">
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-carbon">
-              {ROWS[0].us}
-            </span>
-            <p className="mt-3 text-[15px] leading-relaxed text-ink">{ROWS[0].us2}</p>
-          </div>
-        </motion.div>
+        {/* Two positions closing in on each other, like carbon paper pages
+            brought together — not a generic side-by-side fade. */}
+        <div className="mt-12 grid overflow-hidden rounded-lg border border-line sm:grid-cols-2">
+          <motion.div
+            initial={reduce ? undefined : { opacity: 0, x: -36 }}
+            whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="border-b border-line bg-white p-7 sm:border-b-0 sm:border-r"
+          >
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-inkSoft">{ROW.them}</span>
+            <p className="mt-3 text-[15px] leading-relaxed text-inkSoft">{ROW.them2}</p>
+          </motion.div>
+          <motion.div
+            initial={reduce ? undefined : { opacity: 0, x: 36 }}
+            whileInView={reduce ? undefined : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="bg-carbonSoft p-7"
+          >
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-carbon">{ROW.us}</span>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">{ROW.us2}</p>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
